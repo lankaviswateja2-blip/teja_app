@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<title>TEJA PDF LIBRARY</title>
+
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4fa;
+    color: #182238;
+}
+
+header {
+    background: linear-gradient(135deg,#10172a,#243b68);
+    color: white;
+    padding: 23px 18px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #f6c453;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 16px;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    border-radius: 13px;
+    padding: 17px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat .number {
+    font-size: 26px;
+    font-weight: bold;
+    color: #244d91;
+    margin-top: 7px;
+}
+
+.stat .label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.upload-box {
+    background: white;
+    border: 2px dashed #9bb4df;
+    border-radius: 15px;
+    text-align: center;
+    padding: 26px 15px;
+    margin-bottom: 24px;
+}
+
+.upload-icon {
+    font-size: 39px;
+    margin-bottom: 10px;
+}
+
+.upload-box h3 {
+    margin-bottom: 8px;
+}
+
+.upload-box p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.primary-btn {
+    background: #2456a5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #183e7e;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#fileInput {
+    display: none;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.toolbar h2 {
+    font-size: 21px;
+}
+
+.search {
+    padding: 12px;
+    border: 1px solid #d5ddeb;
+    border-radius: 9px;
+    width: 240px;
+    max-width: 100%;
+    outline: none;
+    background: white;
+}
+
+.search:focus {
+    border-color: #2456a5;
+}
+
+.pdf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(245px,1fr));
+    gap: 16px;
+}
+
+.pdf-card {
+    background: white;
+    padding: 17px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px #00000009;
+    min-width: 0;
+}
+
+.pdf-top {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.pdf-icon {
+    font-size: 34px;
+}
+
+.pdf-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.pdf-info h3 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.pdf-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.pdf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.action-btn {
+    border: none;
+    padding: 10px 7px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.view-btn {
+    background: #e6efff;
+    color: #2456a5;
+}
+
+.qr-btn {
+    background: #e8f7ed;
+    color: #178344;
+}
+
+.download-btn {
+    background: #fff4df;
+    color: #98620a;
+}
+
+.delete-btn {
+    background: #ffe9e9;
+    color: #c53030;
+}
+
+.rename-btn {
+    background: #eeeaff;
+    color: #6245a5;
+}
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 45px 15px;
+    color: #64748b;
+    background: white;
+    border-radius: 13px;
+}
+
+.empty div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 12px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 750px;
+    max-height: 92vh;
+    border-radius: 14px;
+    padding: 18px;
+    overflow: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.close-btn {
+    border: none;
+    background: #ffe9e9;
+    color: #c53030;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#pdfFrame {
+    width: 100%;
+    height: 70vh;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#qrArea {
+    text-align: center;
+    padding: 20px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+}
+
+#qrcode img, #qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.modal-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.modal-input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.progress {
+    display: none;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #2456a5;
+}
+
+@media(max-width:600px) {
+    .stats {
+        grid-template-columns: repeat(3,1fr);
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 12px 8px;
+    }
+
+    .stat .number {
+        font-size: 21px;
+    }
+
+    .stat .label {
+        font-size: 11px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .pdf-list {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">📚 TEJA <span>PDF LIBRARY</span></div>
+        <p class="subtitle">Your Personal Digital Document Library</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>My Documents</h2>
+        <p>Manage, store, read and organize all your PDF documents.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="label">Total PDFs</div>
+            <div class="number" id="totalPDF">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">Storage Used</div>
+            <div class="number" id="storageUsed">0 MB</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">QR Codes</div>
+            <div class="number" id="totalQR">0</div>
+        </div>
+    </section>
+
+    <section class="upload-box">
+        <div class="upload-icon">📂</div>
+        <h3>Add Your PDF Documents</h3>
+        <p>Select one or multiple PDF files from your device.</p>
+
+        <button class="primary-btn" id="addBtn" onclick="document.getElementById('fileInput').click()">
+            ＋ ADD PDF DOCUMENTS
+        </button>
+
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
+
+        <div class="progress" id="progress"></div>
+    </section>
+
+    <section>
+        <div class="toolbar">
+            <h2>📄 My PDF Collection</h2>
+            <input
+                class="search"
+                id="searchInput"
+                type="search"
+                placeholder="🔍 Search PDF documents..."
+                oninput="renderPDFs()">
+        </div>
+
+        <div class="pdf-list" id="pdfList">
+            <div class="empty">
+                <div>📚</div>
+                Loading your documents...
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 TEJA PDF LIBRARY | Personal Document Manager
+</footer>
+
+<!-- PDF VIEW MODAL -->
+<div class="modal" id="viewModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="viewTitle">PDF Viewer</h3>
+            <button class="close-btn" onclick="closeView()">✕ Close</button>
+        </div>
+        <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+    </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal" id="qrModal">
+    <div class="modal-box" style="max-width:430px">
+        <div class="modal-header">
+            <h3>QR Code</h3>
+            <button class="close-btn" onclick="closeQR()">✕ Close</button>
+        </div>
+
+        <div id="qrArea">
+            <h3 id="qrTitle"></h3>
+            <div id="qrcode"></div>
+            <p class="modal-note" id="qrMessage"></p>
+
+            <button class="primary-btn" onclick="downloadQR()">
+                ⬇ Download QR Code
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- RENAME MODAL -->
+<div class="modal" id="renameModal">
+    <div class="modal-box" style="max-width:400px">
+        <div class="modal-header">
+            <h3>Rename Document</h3>
+            <button class="close-btn" onclick="closeRename()">✕</button>
+        </div>
+
+        <input class="modal-input" id="renameInput" placeholder="Enter new PDF name">
+
+        <button class="primary-btn" onclick="saveRename()">Save Name</button>
+    </div>
+</div>
+
+<script>
+
+/* ==================================
+   DATABASE SETUP
+================================== */
+
+const DB_NAME = "TEJA_PDF_LIBRARY";
+const STORE_NAME = "documents";
+
+let db;
+let currentQR = null;
+let currentQRId = null;
+let currentObjectURL = null;
+let renameId = null;
+
+function openDatabase() {
+    return new Promise((resolve,reject) => {
+
+        const request = indexedDB.open(DB_NAME,1);
+
+        request.onupgradeneeded = event => {
+            const database = event.target.result;
+
+            if(!database.objectStoreNames.contains(STORE_NAME)) {
+                database.createObjectStore(STORE_NAME,{keyPath:"id"});
+            }
+        };
+
+        request.onsuccess = event => {
+            db = event.target.result;
+            resolve(db);
+        };
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+/* ==================================
+   DATABASE OPERATIONS
+================================== */
+
+function saveDocument(documentData) {
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(STORE_NAME,"readwrite");
+
+        transaction.objectStore(STORE_NAME).put(documentData);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    });
+}
+
+function getAllDocuments() {
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(STORE_NAME,"readonly");
+        const request = transaction.objectStore(STORE_NAME).getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function getDocument(id) {
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(STORE_NAME,"readonly");
+        const request = transaction.objectStore(STORE_NAME).get(id);
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function deleteDocument(id) {
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(STORE_NAME,"readwrite");
+
+        transaction.objectStore(STORE_NAME).delete(id);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+    });
+}
+
+/* ==================================
+   ADD PDF DOCUMENTS
+================================== */
+
+document.getElementById("fileInput").addEventListener("change",async function(event) {
+
+    const files = Array.from(event.target.files || []);
+    const progress = document.getElementById("progress");
+
+    if(!files.length) return;
+
+    const validFiles = files.filter(file =>
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf")
+    );
+
+    if(validFiles.length !== files.length) {
+        alert("Some files were skipped because they are not PDFs.");
+    }
+
+    if(!validFiles.length) {
+        event.target.value = "";
+        return;
+    }
+
+    progress.style.display = "block";
+
+    let added = 0;
+    let failed = 0;
+
+    for(let i=0;i<validFiles.length;i++) {
+
+        const file = validFiles[i];
+
+        try {
+            progress.textContent =
+                "Saving " + (i+1) + " of " + validFiles.length + "...";
+
+            const id = crypto.randomUUID
+                ? crypto.randomUUID()
+                : Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+            const documentData = {
+                id:id,
+                name:file.name,
+                size:file.size,
+                type:"application/pdf",
+                date:new Date().toISOString(),
+                file:file
+            };
+
+            await saveDocument(documentData);
+            added++;
+
+        } catch(error) {
+            console.error(error);
+            failed++;
+        }
+    }
+
+    event.target.value = "";
+
+    progress.style.display = "none";
+
+    await renderPDFs();
+
+    alert(
+        added + " PDF(s) saved successfully." +
+        (failed ? "\n" + failed + " file(s) could not be saved." : "")
+    );
+});
+
+/* ==================================
+   DISPLAY PDF COLLECTION
+================================== */
+
+function formatSize(bytes) {
+
+    if(bytes < 1024) return bytes + " B";
+
+    if(bytes < 1024*1024) {
+        return (bytes/1024).toFixed(1) + " KB";
+    }
+
+    return (bytes/(1024*1024)).toFixed(2) + " MB";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+async function renderPDFs() {
+
+    const list = document.getElementById("pdfList");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    let documents;
+
+    try {
+        documents = await getAllDocuments();
+    } catch(error) {
+        list.innerHTML = '<div class="empty">Unable to load documents.</div>';
+        return;
+    }
+
+    documents.sort((a,b) => new Date(b.date)-new Date(a.date));
+
+    const totalSize = documents.reduce((sum,doc) => sum + doc.size,0);
+
+    document.getElementById("totalPDF").textContent = documents.length;
+    document.getElementById("totalQR").textContent = documents.length;
+    document.getElementById("storageUsed").textContent =
+        formatSize(totalSize);
+
+    const filtered = documents.filter(doc =>
+        doc.name.toLowerCase().includes(search)
+    );
+
+    if(filtered.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                <div>📭</div>
+                ${documents.length ? "No matching PDFs found." : "No PDF documents added yet."}
+            </div>`;
+        return;
+    }
+
+    list.innerHTML = filtered.map(doc => `
+
+        <article class="pdf-card">
+
+            <div class="pdf-top">
+                <div class="pdf-icon">📕</div>
+
+                <div class="pdf-info">
+                    <h3>${escapeHTML(doc.name)}</h3>
+                    <p>${formatSize(doc.size)} • ${new Date(doc.date).toLocaleDateString()}</p>
+                </div>
+            </div>
+
+            <div class="pdf-actions">
+
+                <button class="action-btn view-btn"
+                    onclick="viewPDF('${doc.id}')">
+                    👁 View
+                </button>
+
+                <button class="action-btn qr-btn"
+                    onclick="showQR('${doc.id}')">
+                    ▦ QR Code
+                </button>
+
+                <button class="action-btn download-btn"
+                    onclick="downloadPDF('${doc.id}')">
+                    ⬇ Download
+                </button>
+
+                <button class="action-btn rename-btn"
+                    onclick="openRename('${doc.id}')">
+                    ✎ Rename
+                </button>
+
+                <button class="action-btn delete-btn"
+                    onclick="removePDF('${doc.id}')"
+                    style="grid-column:1/-1">
+                    🗑 Delete Document
+                </button>
+
+            </div>
+
+        </article>
+
+    `).join("");
+}
+
+/* ==================================
+   VIEW PDF
+================================== */
+
+async function viewPDF(id) {
+
+    const doc = await getDocument(id);
+
+    if(!doc) {
+        alert("PDF document not found.");
+        return;
+    }
+
+    if(currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+    }
+
+    currentObjectURL = URL.createObjectURL(doc.file);
+
+    document.getElementById("viewTitle").textContent = doc.name;
+    document.getElementById("pdfFrame").src = currentObjectURL;
+    document.getElementById("viewModal").classList.add("show");
+}
+
+function closeView() {
+
+    document.getElementById("viewModal").classList.remove("show");
+    document.getElementById("pdfFrame").src = "about:blank";
+
+    if(currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+        currentObjectURL = null;
+    }
+}
+
+/* ==================================
+   DOWNLOAD PDF
+================================== */
+
+async function downloadPDF(id) {
+
+    const doc = await getDocument(id);
+
+    if(!doc) {
+        alert("PDF not found.");
+        return;
+    }
+
+    const url = URL.createObjectURL(doc.file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = doc.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+/* ==================================
+   QR CODE GENERATOR
+================================== */
+
+async function showQR(id) {
+
+    if(typeof QRCode === "undefined") {
+        alert("QR library could not load. Connect to the internet and reload.");
+        return;
+    }
+
+    const doc = await getDocument(id);
+
+    if(!doc) {
+        alert("PDF not found.");
+        return;
+    }
+
+    currentQRId = id;
+
+    document.getElementById("qrTitle").textContent = doc.name;
+
+    const qrBox = document.getElementById("qrcode");
+    qrBox.innerHTML = "";
+
+    /*
+       The QR code opens this website with the document ID.
+       The document itself remains inside this browser's IndexedDB.
+    */
+
+    const qrURL = new URL(window.location.href);
+    qrURL.hash = "pdf=" + encodeURIComponent(id);
+
+    new QRCode(qrBox,{
+        text:qrURL.href,
+        width:220,
+        height:220,
+        colorDark:"#111827",
+        colorLight:"#ffffff",
+        correctLevel:QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("qrMessage").textContent =
+        "Scan this code to open this document in the same browser profile where it is saved. Other devices need online PDF hosting.";
+
+    document.getElementById("qrModal").classList.add("show");
+}
+
+function closeQR() {
+    document.getElementById("qrModal").classList.remove("show");
+}
+
+function downloadQR() {
+
+    const qrBox = document.getElementById("qrcode");
+    const canvas = qrBox.querySelector("canvas");
+    const img = qrBox.querySelector("img");
+
+    let imageURL;
+
+    if(canvas) {
+        imageURL = canvas.toDataURL("image/png");
+    } else if(img) {
+        imageURL = img.src;
+    } else {
+        alert("QR code is not ready.");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = imageURL;
+    link.download = "TEJA_QR_" + currentQRId + ".png";
+    link.click();
+}
+
+/* ==================================
+   OPEN DOCUMENT FROM QR LINK
+================================== */
+
+async function openQRDocument() {
+
+    const hash = window.location.hash;
+
+    if(!hash.startsWith("#pdf=")) return;
+
+    const id = decodeURIComponent(hash.slice(5));
+
+    try {
+        const doc = await getDocument(id);
+
+        if(doc) {
+            viewPDF(id);
+        } else {
+            alert("This PDF is not stored in this browser. Add the document to this library first.");
+        }
+    } catch(error) {
+        alert("Could not open the requested PDF.");
+    }
+}
+
+/* ==================================
+   DELETE DOCUMENT
+================================== */
+
+async function removePDF(id) {
+
+    const doc = await getDocument(id);
+
+    if(!doc) return;
+
+    const confirmDelete = confirm(
+        'Are you sure you want to delete "' + doc.name + '"?'
+    );
+
+    if(!confirmDelete) return;
+
+    await deleteDocument(id);
+
+    await renderPDFs();
+
+    alert("PDF deleted successfully.");
+}
+
+/* ==================================
+   RENAME DOCUMENT
+================================== */
+
+async function openRename(id) {
+
+    const doc = await getDocument(id);
+
+    if(!doc) return;
+
+    renameId = id;
+
+    document.getElementById("renameInput").value =
+        doc.name.replace(/\.pdf$/i,"");
+
+    document.getElementById("renameModal").classList.add("show");
+}
+
+function closeRename() {
+    document.getElementById("renameModal").classList.remove("show");
+    renameId = null;
+}
+
+async function saveRename() {
+
+    if(!renameId) return;
+
+    const name = document.getElementById("renameInput").value.trim();
+
+    if(!name) {
+        alert("Please enter a document name.");
+        return;
+    }
+
+    const doc = await getDocument(renameId);
+
+    if(!doc) {
+        alert("Document not found.");
+        return;
+    }
+
+    doc.name = name.replace(/\.pdf$/i,"") + ".pdf";
+
+    await saveDocument(doc);
+
+    closeRename();
+    await renderPDFs();
+
+    alert("Document name updated successfully.");
+}
+
+/* ==================================
+   STORAGE INFORMATION
+================================== */
+
+async function requestPersistentStorage() {
+
+    if(navigator.storage && navigator.storage.persist) {
+        try {
+            await navigator.storage.persist();
+        } catch(error) {
+            console.log("Persistent storage request unavailable.");
+        }
+    }
+}
+
+/* ==================================
+   START APPLICATION
+================================== */
+
+async function startApp() {
+
+    try {
+
+        await openDatabase();
+
+        await requestPersistentStorage();
+
+        await renderPDFs();
+
+        await openQRDocument();
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to open the PDF library database. " +
+            "Please use a modern browser and enable site storage."
+        );
+    }
+}
+
+window.addEventListener("DOMContentLoaded",startApp);
+
+window.addEventListener("hashchange",openQRDocument);
+
+</script>
+
+</body>
+</html>
